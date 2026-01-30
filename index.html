@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Basic Calculator version 2.0</title>
+  <style>
+    body {
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      background: aliceblue;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    form {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 6px;
+      background: gold;
+      color: black;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .instructions {
+      font-size: 14px;
+      color: green;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<form>
+  <div class="title">Basic Calculator version 2.0</div>
+  <div class="instructions" onclick="toggleInstructions()">► Instructions</div>
+  <div id="instructionText" style="display:none; font-size:13px; margin-bottom:15px;">
+    Enter two numbers between 0 and 100. Click "Display" to see their difference.
+  </div>
+
+  <label>Enter 1st Number:</label>
+  <input type="number" class="form-control" id="num1" placeholder="input any number 0 to 100" />
+
+  <label>Enter 2nd Number:</label>
+  <input type="number" class="form-control" id="num2" placeholder="input any decimal number from 0 to 100" />
+
+  <button type="button" onclick="showDifference()">Display</button>
+</form>
+
+<script>
+  function toggleInstructions() {
+    const box = document.getElementById("instructionText");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+  }
+
+  function showDifference() {
+    let n1 = parseFloat(document.getElementById("num1").value);
+    let n2 = parseFloat(document.getElementById("num2").value);
+    let diff = Math.abs(n1 - n2).toFixed(2);
+    alert("The difference of two numbers is : " + diff);
+  }
+</script>
+
+</body>
+</html>
